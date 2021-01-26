@@ -17,7 +17,7 @@ pa:client Trying to load PulseAudio authentication cookie from '/home/janakj/.co
 pa:client Connected to pulseaudio 13.99.2 with protocol 34 +6ms
 ```
 
-The client does not attempt to automatically reconnect to the PulseAudio server when disconnected, for example, when the server crashes or is shut down. This is left to the application since reconnecting to the PulseAudio server usually requires re-initialization of the resources previously created by the application.
+The client does not attempt to automatically reconnect to the PulseAudio server when disconnected, for example, when the server crashes or is shut down. This is left to the application since reconnecting to the PulseAudio server usually requires re-initialization of the resources previously created by the application. The client object implements the `EventEmitter` interface and emits an `error` event when disconnected from PulseAudio server.
 
 When the client is no longer needed, call the method `disconnect` to disconnect from the PulseAudio server:
 ```javascript
