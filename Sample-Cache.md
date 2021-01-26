@@ -35,7 +35,7 @@ file.pipe(reader);
 ```
 
 ```javascript
-await pa.playSample('beep.wav');
+const num = await pa.playSample('beep.wav');
 ```
 
 ```javascript
