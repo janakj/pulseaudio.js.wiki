@@ -1,3 +1,3 @@
-[Initialization & Cleanup](Initialization-&-Cleanup)
+1. [Initialization & Cleanup](Initialization-&-Cleanup)
 * Server Info
 * Loading Modules
