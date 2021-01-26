@@ -1,4 +1,4 @@
-PulseAudio server provides a sample cache that allows the client to upload audio files to the server where it will be stored in memory. The audio files can be played with low latency using a single command sent to the PulseAudio server. This page illustrates how a JavaScript application can upload a wav file to the sample cache and play it.
+PulseAudio provides a sample cache that allows the client to upload audio files to the server where they will be stored in memory. The audio files can be played using a single command sent to the PulseAudio server. This page illustrates how a JavaScript application can upload a wav file to the sample cache and play it.
 
 The [wav](https://www.npmjs.com/package/wav) module provides a convenient streaming API to wav files. Import the library, initialize a PulseAudio client and connect to the server.
 First, create a PulseAudio client object and connect to the server.
@@ -11,7 +11,7 @@ const pa = new PulseAudio("Test client for @janakj/pulseaudio.js");
 await pa.connect();
 ```
 
-The following JavaScript snippet shows how to upload a wav file into the sample cache on the PulseAudio server. We create a filesystem stream reader for the wav file (beep.wav) and read the entire file into memory using a reader provided by the wav module. We then create a new upload stream using the method `createUploadStream` and write the data from memory into the stream. Note that the following code omits error checking for brevity.
+The following JavaScript snippet shows how to upload a wav file into the sample cache on the PulseAudio server. We create a filesystem stream reader for the wav file (beep.wav) and read the entire file into memory using a reader provided by the wav module. We then create a new upload stream using the method `createUploadStream` and write the data from memory to the stream. Note that error checking is omitted for brevity.
 ```javascript
 const name = 'beep.wav';
 
@@ -19,13 +19,16 @@ const name = 'beep.wav';
 const file = fs.createReadStream(name);
 const reader = new wav.Reader();
 
+// The contents of the wav file will be stored in the following variable in the form
+// of an array of buffers.
+const data = [];
+
 // The wav format reader emits a "format" event once it has read the wav header.
 // We do all our processing in the callback for the event.
 reader.once('format', ({ bitDepth, channels, sampleRate }) => {
     // PulseAudio server needs to know the total length of each sample file. Since
     // the total length isn't present in the wav header, we need to load the entire
     // file into memory first.
-    const data = [];
     reader.on('data', c => data.push(c));
 
     // The following event is emitted once the entire wav file has been read
