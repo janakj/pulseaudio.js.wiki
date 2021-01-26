@@ -45,7 +45,7 @@ reader.once('format', ({ bitDepth, channels, sampleRate }) => {
         // Write all WAV data from the memory buffer into the upload stream and close it
         for(const chunk of data) output.write(chunk);
         output.end();
-    })
+    });
 });
 
 // Connect the file reader stream to the wav reader stream to get the upload started
