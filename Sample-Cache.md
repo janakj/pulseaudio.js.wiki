@@ -11,7 +11,7 @@ const pa = new PulseAudio("Test client for @janakj/pulseaudio.js");
 await pa.connect();
 ```
 
-The following JavaScript snippet shows how to upload a wav file into the sample cache on the PulseAudio server. We create a filesystem stream reader for the wav file (beep.wav) and read the entire file into memory using a reader provided by the wav module. We then create a new upload stream using the method `createUploadStream` and write the data from memory into the stream:
+The following JavaScript snippet shows how to upload a wav file into the sample cache on the PulseAudio server. We create a filesystem stream reader for the wav file (beep.wav) and read the entire file into memory using a reader provided by the wav module. We then create a new upload stream using the method `createUploadStream` and write the data from memory into the stream. Note that the following code omits error checking for brevity:
 ```javascript
 const name = 'beep.wav'
 
