@@ -23,7 +23,7 @@ const reader = new wav.Reader();
 // of an array of buffers.
 const data = [];
 
-// The wav format reader emits a "format" event once it has read the wav header.
+// The wav format reader emits a "format" event once it has read the entire wav header.
 // We do all our processing in the callback for the event.
 reader.once('format', ({ bitDepth, channels, sampleRate }) => {
     // PulseAudio server needs to know the total length of each sample file. Since
@@ -54,11 +54,14 @@ reader.once('format', ({ bitDepth, channels, sampleRate }) => {
 // Connect the file reader stream to the wav reader stream to get the upload started
 file.pipe(reader);
 ```
+Since the PulseAudio server needs to know the total size of the audio sample in advance, the wav file cannot be simply streamed to the server. Instead, we load the entire wav file into memory and calculate its size. This is necessary because the wav file header is not guaranteed to provide the length of the file contents. The method `createUploadStream` needs be provided with the name of the sample to be created, its format, and the length of data in bytes. In the above code, we calculate all the parameters from the data passed to the 'format' event callback by the `wav` module.
 
+To play the sample, invoke the method `playSample` with the name of the sample as argument. The method returns a number that identifies the created playback stream (not very useful at the moment).
 ```javascript
 const num = await pa.playSample('beep.wav');
 ```
 
+Audio samples remain in the cache on the server until removed or until the server is restarted. Use the method `removeSample` to remove the audio sample manually:
 ```javascript
 await pa.removeSample('beep.wav');
 ```
