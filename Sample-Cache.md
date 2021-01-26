@@ -1,5 +1,7 @@
 PulseAudio server provides a sample cache that allows the client to upload audio files to the server where it will be stored in memory. The audio files can be played with low latency using a single command sent to the PulseAudio server. This page illustrates how a JavaScript application can upload a wav file to the sample cache and play it.
 
+The [wav](https://www.npmjs.com/package/wav) module provides a convenient streaming API to wav files. Import the library, initialize a PulseAudio client and connect to the server:
+First, create a PulseAudio client object and connect to the server:
 ```javascript
 import * as fs from 'fs';
 import * as wav from 'wav';
@@ -9,6 +11,7 @@ const pa = new PulseAudio("Test client for @janakj/pulseaudio.js");
 await pa.connect();
 ```
 
+The following JavaScript snippet shows how to upload a wav file into the sample cache on the PulseAudio server. We create a filesystem stream reader for the wav file (beep.wav) and read the entire file into memory using a reader provided by the wav module. We then create a new upload stream using the method `createUploadStream` and write the data from memory into the stream:
 ```javascript
 const name = 'beep.wav'
 
