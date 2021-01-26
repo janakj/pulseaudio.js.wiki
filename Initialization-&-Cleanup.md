@@ -21,4 +21,6 @@ When the client is no longer needed, call the method `disconnect` to disconnect 
 ```javascript
 await pa.disconnect();
 ```
-Note that the method `disconnect` does not release resources created by the client on the PulseAudio server, e.g., sample cache files or virtual source/sinks. If you with to release such resources, you need to do that manually before calling `disconnect`.
+Note that the method `disconnect` does not automatically release resources created by the client on the PulseAudio server. These can include loaded modules, virtual sources and sinks, and sample cache files. For a clean shutdown, the client should release its resources manually before calling `disconnect`. 
+
+PulseAudio server allows the client to attach arbitrary key-value attributes to any resource. Thus, one way for the client to keep track of what resources need to be destroyed is with a custom attribute attached to each resource created by the client. To handle crashes and restarts, the client could then remove and recreate all such resources when starting up.
