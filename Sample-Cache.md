@@ -25,7 +25,7 @@ reader.once('format', ({ bitDepth, channels, sampleRate }) => {
     // PulseAudio server needs to know the total length of each sample file. Since
     // the total length isn't present in the wav header, we need to load the entire
     // file into memory first.
-    const data: Buffer[] = []
+    const data = []
     reader.on('data', c => data.push(c));
 
     // The following event is emitted once the entire wav file has been read
