@@ -199,7 +199,7 @@ await pa.setDefaultSource('alsa_input.pci-0000_00_05.0.analog-stereo');
 
 # Sinks (Outputs)
 
-Similarly, use the method `getAllSinks()` to obtain an array of all outputs (sinks) defined on the PulseAudio server:
+Use the method `getAllSinks()` to obtain an array of all outputs (sinks) defined on the PulseAudio server:
 ```javascript
 console.log(await pa.getAllSinks());
 ```
@@ -234,4 +234,81 @@ console.log(await pa.getAllSinks());
     formats: [ [Object] ]
   }
 ]
+```
+
+## getSinkInfo
+
+To get information about a specific sink (output) selected by either its unique index (number) or name (string), use the method `getSinkInfo`. With no arguments, the method returns information about the currently configured default sink.
+```javascript
+console.log(await pa.getSinkInfo(0));
+```
+```javascript
+{
+  index: 0,
+  name: 'alsa_output.pci-0000_00_05.0.analog-stereo',
+  description: 'Built-in Audio Analog Stereo',
+  sampleSpec: { format: 3, channels: 2, rate: 48000 },
+  channelMap: [ 1, 2 ],
+  module: 7,
+  volume: { current: [ 99957, 99957 ], base: 65536, steps: 65537 },
+  mute: false,
+  monitor: {
+    index: 0,
+    name: 'alsa_output.pci-0000_00_05.0.analog-stereo.monitor'
+  },
+  latency: { current: 5476377146921058304n, requested: 5476377146921058304n },
+  driver: 'module-alsa-card.c',
+  flags: 55,
+  properties: {
+    alsa: {
+      resolution_bits: '16',
+      class: 'generic',
+      subclass: 'generic-mix',
+      name: 'Intel 82801AA-ICH',
+      id: 'Intel ICH',
+      subdevice: '0',
+      subdevice_name: 'subdevice #0',
+      device: '0',
+      card: '0',
+      card_name: 'Intel 82801AA-ICH',
+      long_card_name: 'Intel 82801AA-ICH with AD1980 at irq 21',
+      driver_name: 'snd_intel8x0'
+    },
+    device: {
+      api: 'alsa',
+      class: 'sound',
+      bus_path: 'pci-0000:00:05.0',
+      bus: 'pci',
+      vendor: [Object],
+      product: [Object],
+      form_factor: 'internal',
+      string: 'front:0',
+      buffering: [Object],
+      access_mode: 'mmap',
+      profile: [Object],
+      description: 'Built-in Audio Analog Stereo',
+      icon_name: 'audio-card-pci'
+    },
+    sysfs: { path: '/devices/pci0000:00/0000:00:05.0/sound/card0' },
+    'module-udev-detect': { discovered: '1' }
+  },
+  state: 2,
+  card: 0,
+  ports: [
+    {
+      name: 'analog-output;output-amplifier-on',
+      description: 'Analog Output / Amplifier',
+      priority: 9910,
+      available: 0
+    },
+    {
+      name: 'analog-output;output-amplifier-off',
+      description: 'Analog Output / No Amplifier',
+      priority: 9900,
+      available: 0
+    }
+  ],
+  activePort: 'analog-output;output-amplifier-on',
+  formats: [ { encoding: 1, properties: {} } ]
+}
 ```
