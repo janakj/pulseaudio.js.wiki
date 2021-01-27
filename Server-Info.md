@@ -199,6 +199,8 @@ await pa.setDefaultSource('alsa_input.pci-0000_00_05.0.analog-stereo');
 
 # Sinks (Outputs)
 
+## getAllSinks
+
 Use the method `getAllSinks()` to obtain an array of all outputs (sinks) defined on the PulseAudio server:
 ```javascript
 console.log(await pa.getAllSinks());
