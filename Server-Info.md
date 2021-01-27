@@ -180,6 +180,16 @@ console.log(await pa.getSourceInfo(1));
 }
 ```
 
+## lookupSource
+
+The method `lookupSource` can be used to obtain the unique index (number) of the given source, for example:
+```javascript
+console.log(await pa.lookupSource('alsa_input.pci-0000_00_05.0.analog-stereo'));
+```
+```javascript
+1
+```
+
 # Sinks (Outputs)
 
 Similarly, use the method `getAllSinks()` to obtain an array of all outputs (sinks) defined on the PulseAudio server:
