@@ -190,6 +190,13 @@ console.log(await pa.lookupSource('alsa_input.pci-0000_00_05.0.analog-stereo'));
 1
 ```
 
+## setDefaultSource
+
+You can designate one source on the PulseAudio server as default with the method `setDefaultSource`. The default source will be used whenever a client starts a recording stream without providing an explicit source name. At any time, there can be only one default source on the PulseAudio server.
+```javascript
+await pa.setDefaultSource('alsa_input.pci-0000_00_05.0.analog-stereo');
+```
+
 # Sinks (Outputs)
 
 Similarly, use the method `getAllSinks()` to obtain an array of all outputs (sinks) defined on the PulseAudio server:
