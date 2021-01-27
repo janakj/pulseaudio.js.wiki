@@ -314,3 +314,20 @@ console.log(await pa.getSinkInfo(0));
   formats: [ { encoding: 1, properties: {} } ]
 }
 ```
+
+## lookupSink
+
+The method `lookupSink` can be used to obtain the unique index (number) of the given sink, for example:
+```javascript
+console.log(await pa.lookupSink('alsa_output.pci-0000_00_05.0.analog-stereo'));
+```
+```javascript
+0
+```
+
+## setDefaultSink
+
+You can designate one sink on the PulseAudio server as default with the method `setDefaultSink`. The default sink will be used whenever a client starts a playback stream without providing an explicit sink name. At any time, there can be only one default sink on the PulseAudio server.
+```javascript
+await pa.setDefaultSink('alsa_output.pci-0000_00_05.0.analog-stereo');
+```
