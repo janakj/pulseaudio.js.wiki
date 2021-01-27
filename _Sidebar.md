@@ -1,6 +1,7 @@
 1. [Initialization & Cleanup](Initialization-&-Cleanup)
 1. [Server Info](Server-Info)
 1. [Volume Control](Volume-Control)
-1. [Loading Modules](Loading-Modules)
+1. [Recording & Playback](Recording-&-Playback)
 1. [Sample Cache](Sample-Cache)
+1. [Loading Modules](Loading-Modules)
 1. [Event Notification](Event-Notification)
