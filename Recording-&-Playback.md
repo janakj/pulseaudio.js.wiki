@@ -47,5 +47,27 @@ It is also possible the specify the maximum length of the recording in bytes by 
 
 # Audio Playback
 
+The basic playback routine might look as follows. We first create a read stream for a wav file and pipe the stream to a wav reader object. Once the 'format' event has been emitted, we know the sample format of the wav file. We create a new playback stream using `createPlaybackStream` and pipe the wav reader stream into it. Once the end of the wav file has been reached, the playback stream will be automatically destroyed.
 ```javascript
+// Create a read stream for the wav file
+const file = fs.createReadStream('audio.wav');
+const reader = new wav.Reader();
+
+// wait for the wav reader to emit the 'format' event
+reader.once('format', async ({ bitDepth, channels, sampleRate: rate }) => {
+    // Create a new playback stream using the given parameters
+    const output = await pa.createPlaybackStream({
+        sampleSpec: {
+            format : bitDepth === 16 ? PA_SAMPLE_FORMAT.S16LE : PA_SAMPLE_FORMAT.U8,
+            rate,
+            channels
+        }
+    });
+
+    // Pipe the rest of the file into the playback stream
+    reader.pipe(output);
+});
+
+// Pipe the file stream into the wav reader to get playback started
+file.pipe(reader);
 ```
