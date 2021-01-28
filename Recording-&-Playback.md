@@ -3,7 +3,7 @@
 ```javascript
 import * as fs from 'fs';
 import * as wav from 'wav';
-import { PulseAudio, PA_SAMPLE_FORMAT, sampleSize } from '@janakj/pulseaudio.js';
+import { PulseAudio, PA_SAMPLE_FORMAT, sampleSize } from 'pulseaudio.js';
 
 const pa = new PulseAudio();
 await pa.connect();
