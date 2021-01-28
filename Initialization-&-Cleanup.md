@@ -2,9 +2,9 @@
 
 To initialize the client, import the class `PulseAudio`, create a new instance, and invoke the method `connect` to connect to the PulseAudio server:
 ```javascript
-import { PulseAudio } from '@janakj/pulseaudio.js';
+import { PulseAudio } from 'pulseaudio.js';
 
-const pa = new PulseAudio("Test client for @janakj/pulseaudio.js");
+const pa = new PulseAudio("Test client for pulseaudio.js");
 await pa.connect();
 ```
 The string argument passed to the constructor is a human-friendly name identifying the client. The client will connect to the PulseAudio server via the server's native UNIX domain socket interface (`/run/user/<uid>/pulse/native` by default). The client will attempt to load a PulseAudio authentication cookie from `~/.config/pulse/cookie` and if found, it will use the cookie to authenticate to the PulseAudio server.
