@@ -5,7 +5,7 @@ First, create a PulseAudio client object and connect to the server.
 ```javascript
 import * as fs from 'fs';
 import * as wav from 'wav';
-import { PulseAudio, PA_SAMPLE_FORMAT } from '@janakj/pulseaudio.js';
+import { PulseAudio, PA_SAMPLE_FORMAT } from 'pulseaudio.js';
 
 const pa = new PulseAudio();
 await pa.connect();
