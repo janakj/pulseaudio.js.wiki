@@ -1,5 +1,5 @@
 ```javascript
-import { PulseAudio } from '@janakj/pulseaudio.js';
+import { PulseAudio } from 'pulseaudio.js';
 
 const pa = new PulseAudio();
 await pa.connect();
@@ -10,7 +10,7 @@ In PulseAudio volumes are represented with integer values. The value 0 represent
 
 The Pulseaudio.js library provides convenience functions to convert PulseAudio volumes to and from percentage (%) and decibel (dB) values.
 ```javascript
-import { percentToVolume, volumeToPercent, dBToVolume, volumeTodB } from '@janakj/pulseaudio.js';
+import { percentToVolume, volumeToPercent, dBToVolume, volumeTodB } from 'pulseaudio.js';
 ```
 - **`percentToVolume`**: converts a percentage (%) volume to a PulseAudio volume (e.g., `percentToVolume(100)` returns 65536)
 - **`volumeToPercent`**: converts a PulseAudio volume to a percentage (%) volume
@@ -19,7 +19,7 @@ import { percentToVolume, volumeToPercent, dBToVolume, volumeTodB } from '@janak
 
 Additionally, the library provides two functions to convert between percentage and decibel volumes.
 ```javascript
-import { percentTodB, dBToPercent } from '@janakj/pulseaudio.js';
+import { percentTodB, dBToPercent } from 'pulseaudio.js';
 ```
 - **`percentTodB`**: converts a percentage (%) volume to a decibel (dB) volume
 - **`dBToPercent`**: converts a decibel (dB) volume to a percentage (%) volume
