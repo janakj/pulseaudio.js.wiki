@@ -28,7 +28,7 @@ await pa.setSinkVolume(percentToVolume(50));
 If you wish to control the volume of each sink channel individually, provide an array of volumes in the first argument.
 ```javascript
 // Set left channel volume to 75% and right channel volume to 50%
-await pa.setSinkVolume([percentToVolume(75), percentToVolume(50)], 'alsa_output.pci-0000_00_05.0.analog-stereo');
+await pa.setSinkVolume([percentToVolume(75), percentToVolume(50)], 'default_card');
 ```
 
 Note that `setSinkInputVolume` takes the index (number) of the playback stream in the first argument and the volume(s) in the second argument. The index of the playback stream is returned by the method `createPlaybackStream`. 
