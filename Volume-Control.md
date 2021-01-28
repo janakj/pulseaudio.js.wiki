@@ -2,6 +2,10 @@
 
 In PulseAudio volumes are represented with integer values. The value 0 represents silence. The value 65536 represents a "normal" maximum value. For hardware sinks/sources, this usually refers to the maximum hardware volume. For software (virtual) objects, the value 65536 indicates no volume adjustment (software amplification). Values above 65536 indicate that some level of software amplification is desired. The PulseAudio volume value is opaque. It is designed to make 32768 feel roughly half as loud as 65536. The mapping to hardware volumes is complex and internal to PulseAudio. All Pulseaudio.js volume control methods expect PulseAudio volume values.  
 
+See the PulseAudio wiki for more information:
+- https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/Developer/Clients/WritingVolumeControlUIs/
+- https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PulseAudioStoleMyVolumes/
+
 The library provides convenience functions to convert PulseAudio volumes to and from percentage (%) and decibel (dB) values.
 ```javascript
 import { percentToVolume, volumeToPercent, dBToVolume, volumeTodB } from '@janakj/pulseaudio.js';
