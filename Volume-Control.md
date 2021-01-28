@@ -6,7 +6,7 @@ See the PulseAudio wiki for more information:
 - https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/Developer/Clients/WritingVolumeControlUIs/
 - https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PulseAudioStoleMyVolumes/
 
-The library provides convenience functions to convert PulseAudio volumes to and from percentage (%) and decibel (dB) values.
+The Pulseaudio.js library provides convenience functions to convert PulseAudio volumes to and from percentage (%) and decibel (dB) values.
 ```javascript
 import { percentToVolume, volumeToPercent, dBToVolume, volumeTodB } from '@janakj/pulseaudio.js';
 ```
