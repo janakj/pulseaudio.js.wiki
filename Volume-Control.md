@@ -20,7 +20,7 @@ import { percentTodB, dBToPercent } from '@janakj/pulseaudio.js';
 
 # Sink Volume Control
 
-The methods `setSinkVolume` and `setSinkInputVolume` can be used to control playback volume. The former method controls the volume of the output device (sound card). The latter controls the volume of a particular output stream connected to a sink. `setSinkVolume` takes volume to be set as the first argument. The optional second argument can provide the index (number) or name of the sink to control. The default sink will be used if left unspecified.
+The methods `setSinkVolume` and `setSinkInputVolume` can be used to control playback volume. The former method controls the volume of the output device (sound card). The latter controls the volume of a particular output stream connected to the sink. `setSinkVolume` takes the volume to be set as the first argument. The optional second argument can provide the index (number) or name of the sink to control. The default sink will be used if left unspecified.
 ```javascript
 // Set the output volume of the default output device to 50%
 await pa.setSinkVolume(percentToVolume(50));
@@ -41,26 +41,21 @@ Like `setSinkInputVolume`, `setSinkInputMute` takes the index of the playback st
 
 # Source Volume Control
 
-## setSourceVolume
-
-## setSourceMute
-
-The methods can be used to control the mute state and volume of individual sinks: `setSinkVolume`, `setSinkMute`
-
-The client library provides the following family of methods to control sink volume: `setSinkVolume`, `setSinkMute`
-
+The methods `setSourceVolume` and `setSourceOutputVolume` can be used to control recording volume. The former method controls the volume of the input device (sound card). The latter controls the volume of a particular record stream connected to the source. `setSourceVolume` takes the volume to be set as the first argument. The optional second argument can provide the index (number) or name of the source to control. The default source will be used if left unspecified.
 ```javascript
-
+// Set the recording volume of the default input device to 50%
+await pa.setSourceVolume(percentToVolume(50));
+```
+If you wish to control the volume of each source channel individually, provide an array of volumes in the first argument.
+```javascript
+// Set left channel volume to 75% and right channel volume to 50%
+await pa.setSourceVolume([percentToVolume(75), percentToVolume(50)], 'default_card');
 ```
 
-```javascript
-setSourceVolume
-setSourceMute
-setSourceOutputVolume
-setSourceOutputMute
+Note that `setSourceOutputVolume` takes the index (number) of the record stream in the first argument and the volume(s) in the second argument. The index of the record stream is returned by the method `createRecordStream`. 
 
-setSinkVolume
-setSinkMute
-setSinkInputVolume
-setSinkInputMute
+The methods `setSourceMute` and `setSourceOutputMute` can be used to mute or unmute an input device or a record stream.
+```javascript
+await pa.setSourceMute(true);
 ```
+Like `setSourceOutputVolume`, `setSourceOutputMute` takes the index of the record stream in the first argument.
