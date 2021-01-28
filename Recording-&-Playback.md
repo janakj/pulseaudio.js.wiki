@@ -1,7 +1,9 @@
 # Audio Recording
 
 ```javascript
-import { PulseAudio } from '@janakj/pulseaudio.js';
+import * as fs from 'fs';
+import * as wav from 'wav';
+import { PulseAudio, PA_SAMPLE_FORMAT, sampleSize } from '@janakj/pulseaudio.js';
 
 const pa = new PulseAudio("Test client for @janakj/pulseaudio.js");
 await pa.connect();
@@ -9,10 +11,6 @@ await pa.connect();
 
 Recording audio with pulseaudio.js is straightforward. Create a new record stream with the method `createRecordStream`, pipe the stream to a wav write, and pipe the wav writer to a file. When you are done recording, unpipe the streams and destroy the record stream.
 ```javascript
-import * as fs from 'fs';
-import * as wav from 'wav';
-import { PA_SAMPLE_FORMAT, sampleSize } from '@janakj/pulseaudio.js';
-
 // Configure the sample format: 44.1 kHz, stereo, 16 bits per sample
 const rate = 44100, channels = 2, format = PA_SAMPLE_FORMAT.S16LE;
 
