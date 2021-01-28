@@ -48,3 +48,6 @@ setTimeout(() => {
 It is also possible the specify the maximum length of the recording in bytes by passing a `maximumLength` property to `createRecordStream`. In that case, the record stream will end automatically upon recording the given number of bytes, without the need to set a timer.
 
 # Audio Playback
+
+```javascript
+```
