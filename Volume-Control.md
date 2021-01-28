@@ -18,7 +18,7 @@ import { percentTodB, dBToPercent } from '@janakj/pulseaudio.js';
 - **`percentTodB`**: converts a percentage (%) volume to a decibel (dB) volume
 - **`dBToPercent`**: converts a decibel (dB) volume to a percentage (%) volume
 
-# Sinks (Outputs)
+# Sink Volume Control
 
 ## setSinkVolume
 
@@ -33,7 +33,7 @@ await pa.setSinkVolume([percentToVolume(50), percentToVolume(25)]);
 
 ## setSinkMute
 
-# Sources (Inputs)
+# Source Volume Control
 
 ## setSourceVolume
 
