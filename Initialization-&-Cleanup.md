@@ -13,10 +13,11 @@ The client library uses the [debug](https://www.npmjs.com/package/debug) package
 
 ```bash
 DEBUG="pa:*" node index.js
-
+```
+```
 pa:client Connecting to PulseAudio via '/run/user/1000/pulse/native' +0ms
 pa:client Trying to load PulseAudio authentication cookie from '/home/janakj/.config/pulse/cookie' +5ms
-pa:client Connected to pulseaudio 13.99.2 with supported native protocol <= 34 +3ms
+pa:client Connected to pulseaudio 13.99.2 with native protocol support <= 34 +5ms
 ```
 
 # Reconnect
