@@ -1,5 +1,5 @@
 ```javascript
-import { PulseAudio } from '@janakj/pulseaudio.js';
+import { PulseAudio } from 'pulseaudio.js';
 
 const pa = new PulseAudio();
 await pa.connect();
