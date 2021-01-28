@@ -17,7 +17,7 @@ DEBUG="pa:*" node index.js
 ```
 pa:client Connecting to PulseAudio via '/run/user/1000/pulse/native' +0ms
 pa:client Trying to load PulseAudio authentication cookie from '/home/janakj/.config/pulse/cookie' +5ms
-pa:client Connected to pulseaudio 13.99.2 with native protocol support <= 34 +5ms
+pa:client Connected to pulseaudio 13.99.2 speaking native protocol versions <= 34 +5ms
 ```
 
 # Reconnect
