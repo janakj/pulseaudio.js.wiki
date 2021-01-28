@@ -29,8 +29,8 @@ const writer = new wav.Writer({
     bitDepth : sampleSize[format] * 8
 });    
 
-// Write the recorded audio to file sample.wav
-const file = fs.createWriteStream('sample.wav');
+// Write the recorded audio to file audio.wav
+const file = fs.createWriteStream('audio.wav');
 
 // Pipe the record stream to the write and the writer to the
 // filesystem stream
