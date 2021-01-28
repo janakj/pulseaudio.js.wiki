@@ -18,7 +18,7 @@ import { percentTodB, dBToPercent } from '@janakj/pulseaudio.js';
 - **`percentTodB`**: converts a percentage (%) volume to a decibel (dB) volume
 - **`dBToPercent`**: converts a decibel (dB) volume to a percentage (%) volume
 
-# Sink Volume Control
+# Playback Volume Control
 
 The methods `setSinkVolume` and `setSinkInputVolume` can be used to control playback volume. The former method controls the volume of the output device (sound card). The latter controls the volume of a particular output stream connected to the sink. `setSinkVolume` takes the volume to be set as the first argument. The optional second argument can provide the index (number) or name of the sink to control. The default sink will be used if left unspecified.
 ```javascript
@@ -39,7 +39,7 @@ await pa.setSinkMute(true);
 ```
 Like `setSinkInputVolume`, `setSinkInputMute` takes the index of the playback stream in the first argument.
 
-# Source Volume Control
+# Record Volume Control
 
 The methods `setSourceVolume` and `setSourceOutputVolume` can be used to control recording volume. The former method controls the volume of the input device (sound card). The latter controls the volume of a particular record stream connected to the source. `setSourceVolume` takes the volume to be set as the first argument. The optional second argument can provide the index (number) or name of the source to control. The default source will be used if left unspecified.
 ```javascript
