@@ -15,6 +15,6 @@ pa.on('event.sink_input.new', index => {
 
 The general format of the name of emitted events is `event.<facility>.<operation>`, where `<facility>` identifies the server resource and is one of "sink", "source", "sink_input", "source_output", "module", "client", "sample_cache", "server", "autoload", "card". `<operation>` is one of "new", "change", "remove".
 
-The callback function always receives two arguments. The first argument is the unique index of the server resource. The second argument is number that represents the PulseAudio event.
+The handler function receives two arguments. The first argument is the unique index of the server resource. The second argument is number that represents the PulseAudio event.
 
-Each event is also emitted under the name `event.<facility>`, `event.<operation>`, and the catchall name `event`. These aliases can be used for more flexible event filtering.
+Each event is also emitted under the name `event.<facility>`, `event.<operation>`, and the catchall name `event`. These aliases can be used for more flexible event filtering. The handlers for these events receive only one argument. The argument will be an object whose attributes will include 'index', 'event', 'facility', and 'operation'.
