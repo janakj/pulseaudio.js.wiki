@@ -7,7 +7,7 @@ import * as fs from 'fs';
 import * as wav from 'wav';
 import { PulseAudio, PA_SAMPLE_FORMAT } from '@janakj/pulseaudio.js';
 
-const pa = new PulseAudio("Test client for @janakj/pulseaudio.js");
+const pa = new PulseAudio();
 await pa.connect();
 ```
 
